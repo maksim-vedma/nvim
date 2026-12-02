@@ -45,7 +45,7 @@ require("codediff").setup({
 local map = vim.keymap.set
 
 -- Review workspace: Changes / Staged Changes / Merge Changes
-map("n", "<leader>gD", "<cmd>CodeDiff<CR>", { desc = "CodeDiff: git diff review" })
+map("n", "<leader>gd", "<cmd>CodeDiff<CR>", { desc = "CodeDiff: git diff review" })
 
 -- 3-way merge view for the conflicted file in the current buffer
 map("n", "<leader>gc", function()

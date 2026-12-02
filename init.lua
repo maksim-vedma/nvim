@@ -29,5 +29,3 @@ require("plugins.phptools")
 -- require("plugins.windsurf")
 require("plugins.render_markdown")
 
--- opencode -s ses_e3a0a3c0effeuS8cneurg3QUqU
-

@@ -56,6 +56,13 @@ local vue_plugin = {
 return {
   init_options = {
     hostInfo = 'neovim',
+    -- trying to force latest TS version
+    tsserver = {
+        -- NOTE: vim.fn.stdpath('data') — do NOT write a literal "~/.local/..."
+        path = vim.fn.stdpath('data')
+            .. '/mason/packages/typescript-language-server/node_modules/typescript/lib/tsserver.js',
+        },
+    -- trying to force latest TS version
     plugins = { vue_plugin },
   },
   cmd = { 'typescript-language-server', '--stdio' },

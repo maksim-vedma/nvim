@@ -19,7 +19,7 @@ vim.lsp.enable({
   "ts_ls",
   "rust-analyzer",
   -- "phpactor",
-  "intelephense",
+  "phpantom_lsp",
   "twiggy_language_server",
   -- "pylsp",
   "ruff",

@@ -34,6 +34,9 @@ vim.lsp.enable({
 
 vim.diagnostic.config({ virtual_text = true, signs = true })
 
+-- Lightning icon in the sign column when a code action is available at the cursor
+require("utils.code_action_hint").setup()
+
 -- Color preview and color picker via Lsp
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)

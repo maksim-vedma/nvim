@@ -120,8 +120,12 @@ return {
         },
     },
     root_markers = {
-        -- '.git',
-        'tailwind.conf.js',
-        'tailwind.css'
+        'tailwind.config.js',
+        'tailwind.config.cjs',
+        'tailwind.config.mjs',
+        'tailwind.config.ts',
+        'tailwind.css',
+        'package.json',
+        '.git',
     },
 }

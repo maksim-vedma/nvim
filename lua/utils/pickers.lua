@@ -1,5 +1,6 @@
 -- Custom mini.pick pickers: git conflicts, markdown headings, LSP document
--- symbols, plus a cursor-relative vim.ui.select for code actions.
+-- symbols, plus a cursor-relative vim.ui.select for code actions and colour
+-- presentations.
 -- Wired up (registry + keymaps) in lua/plugins/pick.lua.
 local MiniPick = require("mini.pick")
 
@@ -12,15 +13,9 @@ end
 
 -- vim.ui.select ---------------------------------------------------------------
 
--- Same as MiniPick.ui_select, but code actions open in a small popup under the
--- cursor instead of the large centered picker.
-function M.ui_select(items, opts, on_choice)
-    local kind = (opts and opts.kind) or ""
-    if not kind:find("codeaction", 1, true) then
-        return MiniPick.ui_select(items, opts, on_choice)
-    end
-
-    return MiniPick.ui_select(items, opts, on_choice, {
+-- Small popup under the cursor, shared by every compact picker below.
+local function cursor_popup_start_opts(items)
+    return {
         window = {
             config = {
                 relative = "cursor",
@@ -31,7 +26,25 @@ function M.ui_select(items, opts, on_choice)
                 height = math.max(1, math.min(#items, 10)),
             },
         },
-    })
+    }
+end
+
+-- vim.ui.select() kinds that should use the compact cursor popup instead of the
+-- large centered picker (code actions, and the document colour presentation
+-- opened by <leader>lc).
+local compact_select_kinds = { "codeaction", "color_presentation" }
+
+-- Same as MiniPick.ui_select, but compact kinds open in a small popup under the
+-- cursor instead of the large centered picker.
+function M.ui_select(items, opts, on_choice)
+    local kind = (opts and opts.kind) or ""
+    for _, compact_kind in ipairs(compact_select_kinds) do
+        if kind:find(compact_kind, 1, true) then
+            return MiniPick.ui_select(items, opts, on_choice, cursor_popup_start_opts(items))
+        end
+    end
+
+    return MiniPick.ui_select(items, opts, on_choice)
 end
 
 -- Git conflicts ---------------------------------------------------------------

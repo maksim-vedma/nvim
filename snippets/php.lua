@@ -1,6 +1,49 @@
 --- @diagnostic disable: undefined-global
 local helpers = require("utils.snippets")
 
+-- Only offer the file skeletons in an otherwise empty buffer (new file).
+local function empty_buffer()
+    local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+    local cursor_row = vim.api.nvim_win_get_cursor(0)[1]
+    for row, line in ipairs(lines) do
+        if row ~= cursor_row and vim.trim(line) ~= "" then
+            return false
+        end
+    end
+    return true
+end
+
+-- `<?php` + strict types + PSR-4 namespace (from composer.json) + `<kind> <FileName>`.
+-- `modifier` / `suffix` are optional editable defaults ("final ", ": string").
+local function php_file(trig, kind, modifier, suffix)
+    local nodes = {
+        t({ "<?php", "", "declare(strict_types=1);", "" }),
+        f(function()
+            local ns = helpers.php_namespace()
+            return ns and { "", "namespace " .. ns .. ";", "" } or { "" }
+        end),
+        t({ "", "" }),
+    }
+    local idx = 1
+    if modifier then
+        table.insert(nodes, i(idx, modifier))
+        idx = idx + 1
+    end
+    table.insert(nodes, t(kind .. " "))
+    table.insert(nodes, f(function() return helpers.resource_name() end))
+    if suffix then
+        table.insert(nodes, i(idx, suffix))
+    end
+    table.insert(nodes, t({ "", "{", "    " }))
+    table.insert(nodes, i(0))
+    table.insert(nodes, t({ "", "}" }))
+
+    return s({ trig = trig, desc = "New PHP " .. kind .. " file" }, nodes, {
+        condition = empty_buffer,
+        show_condition = empty_buffer,
+    })
+end
+
 return {
     s({ trig = "pecho", snippetType = "autosnippet" },
         {
@@ -78,4 +121,9 @@ public function set{}({} $value): static
         })
     ),
 
+    -- New-file skeletons (namespace from composer.json PSR-4)
+    php_file("class", "class", "final "),
+    php_file("interface", "interface"),
+    php_file("trait", "trait"),
+    php_file("enum", "enum", nil, ": string"),
 }

@@ -39,6 +39,31 @@ require('kanso').setup({
 
 
 vim.cmd("colorscheme kanso-zen")
+
+-- The theme is loaded with `transparent = true`, so NormalFloat (mini.pick,
+-- hover, …) and Pmenu (blink.cmp, …) have no background. Floating UI then sits
+-- directly on top of the buffer text, which is hard to read. Give the floating
+-- surfaces a solid, slightly elevated background borrowed from the colourscheme
+-- itself, while keeping them borderless.
+local function elevate_floating_backgrounds()
+    -- First group that defines a background: ColorColumn == bg_p1 (elevated),
+    -- with fallbacks for other colourschemes.
+    local bg
+    for _, group in ipairs({ "ColorColumn", "CursorLine", "PmenuSel", "Visual" }) do
+        bg = vim.api.nvim_get_hl(0, { name = group, link = false }).bg
+        if bg then break end
+    end
+    if not bg then return end
+
+    for _, group in ipairs({ "NormalFloat", "Pmenu" }) do
+        local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+        hl.bg = bg
+        vim.api.nvim_set_hl(0, group, hl)
+    end
+end
+
+elevate_floating_backgrounds()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = elevate_floating_backgrounds })
 -- vim.cmd("colorscheme fleur")
 -- vim.cmd("colorscheme lackluster-hack")
 

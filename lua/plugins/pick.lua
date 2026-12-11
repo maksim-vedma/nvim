@@ -28,6 +28,15 @@ require('mini.pick').setup({
     },
 })
 
+-- The floating surface now has a solid background (see colorscheme.lua), which
+-- makes the default CursorLine-based current row almost invisible. Reuse the
+-- popup-selection tone so the selected item stays distinct, still borderless.
+local function picker_selection()
+    vim.api.nvim_set_hl(0, 'MiniPickMatchCurrent', { link = 'PmenuSel' })
+end
+picker_selection()
+vim.api.nvim_create_autocmd('ColorScheme', { callback = picker_selection })
+
 local MiniPick = require('mini.pick')
 local pickers = require('utils.pickers')
 

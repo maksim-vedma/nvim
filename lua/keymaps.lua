@@ -120,3 +120,9 @@ end, { desc = "Lsp Color format converter" })
 
 -- Undotree
 vim.keymap.set('n', '<leader>u', '<cmd>Undotree<cr>', { desc = 'Toggle UndoTree' })
+
+-- Multicursor
+vim.keymap.set('n', '<Esc>', function()
+  local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = 'Clear built-in multicursors' })

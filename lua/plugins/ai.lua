@@ -30,8 +30,8 @@ ai.setup(
             -- Map LSP selection manually to use it (see `:h MiniAi.config`)
             around_next = 'an',
             inside_next = 'in',
-            around_last = 'al',
-            inside_last = 'il',
+            around_last = 'aL',
+            inside_last = 'iL',
 
             -- Move cursor to corresponding edge of `a` textobject
             goto_left = 'g[',
